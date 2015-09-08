@@ -8,9 +8,6 @@
 <tr><td>Nguyen Anh Tu</td><td>1778064</td></tr>
 </table>
 
-<h2>Functional Issues</h2>
-
-
 <h2>List of functional issues</h2>
 
 
