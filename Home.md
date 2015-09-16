@@ -10,6 +10,12 @@
 
 <h2>List of functional issues</h2>
 
+<ul>
+	<li>Issue 1: the ship locates wrong position with mouse clicked position. </li>
+	<li>Issue 2: Ship will be disappeared when it is moved to location where another ship is locating. </li>
+	<li>Issue 3: Changing Ship Direction when clicking Arrow buttons. Don't need to move other place to change the  direction.</li>
+	<li>Issue 4: not correct sound when hit the sound.</li>
+</ul>
 
 <h2>List of all the files</h2>
 
