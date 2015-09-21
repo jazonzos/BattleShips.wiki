@@ -19,46 +19,40 @@
 
 <h2>List of all the files</h2>
 DeploymentController.cs: controls the players actions during the deployment phase.
+•	Involves selecting the ships, deloying ships, changing the direction
+		of the ships to add, randomising deployment, end then ending deployment
 
+•	Draws the deployment screen showing the field and the ships that the player can deploy.
+•	Draws the deployment screen showing the field and the ships that the player can deploy
 DiscoveryController.cs: The battle phase is handled by the DiscoveryController. Include:
-
+•	Attack the location that the mouse if over
+•	Draws the game during the attack phase.
 EndingGameController.cs: Responsible for managing the interactions at the end. Include:
-* Involves selecting the ships, deloying ships, changing the direction of the ships to add, randomising deployment, end then ending deployment
-*  Draws the deployment screen showing the field and the ships that the player can deploy.
-* Draws the deployment screen showing the field and the ships that the player can deploy
-* Attack the location that the mouse if over
-* Draws the game during the attack phase.
-* Draw the end of the game screen, shows the win/lose state
-* Handle the input during the end of the game. Any interaction will 
-result in it reading in the high SwinGame.
-GameController: responsible for controlling the game, managing user input, and displaying   
-the current state of the game. Include:
+•	Draw the end of the game screen, shows the win/lose state
+•	Handle the input during the end of the game. Any interaction will result in it reading in the high SwinGame.
+GameController: responsible for controlling the game, managing user input, and displaying   the current state of the game. Include:
 GameLogic: Load the Game
 GameReousrces: Load the resources for the game. Include:
-* Screen
-* Introduce
-* Message
-* Font
-* Music
-* Color
-* Image
-
-GameState.cs: Represent the state of the Battleships game play. This is used to control the 
-actions and view displayed to the player. Include:
-* Viewing score
-* Setting menu
-* Score
-* Player win or lose
+•	Screen
+•	Introduce
+•	Message
+•	Font
+•	Music
+•	Color
+•	Image
+GameState.cs: Represent the state of the Battleships game play. This is used to control the actions and view displayed to the player. Include:
+•	Viewing score
+•	Setting menu
+•	Score
+•	Player win or lose
 HighScoreController: Controls displaying and collecting high score data.
-* Used to keep the name and score of the top players together.
-* Loads and Save the scores from the highscores text file.
-* Draws the high scores to the screen.
-
+•	Used to keep the name and score of the top players together.
+•	Loads and Save the scores from the highscores text file.
+•	Draws the high scores to the screen.
 MenuController: The menu controller handles the drawing and user interactions from the menus in the game. These include the main menu, game menu and the settings menu.
 
-Utility Functions: This includes a number of utility methods for drawing and interacting 
-with the Mouse. 
-* Draws a large field using the grid and the indicated player's ships.
+Utility Functions: This includes a number of utility methods for drawing and interacting with the Mouse.
+•	Draws a large field using the grid and the indicated player's ships.
 
 
 <h2>List of any files not being used</h2>
