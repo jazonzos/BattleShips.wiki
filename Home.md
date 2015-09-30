@@ -15,9 +15,10 @@
 		Issue 1: the ship locates wrong position with mouse clicked position. <br/><br/>
 	</li>
 	<li>
-		Issue 2: Ship will be disappeared when it is moved to location where another ship is locating. <br /> <br />
+		<strong>Issue 2:</strong> Ship will be disappeared when it is moved to location where another ship is locating. <br />
 		<strong>Solution:</strong> 	If a ship is moved to a location where other ship is locating, the ship location will be stored to keep the previous location. <br />
 		<strong>Code:</strong><br/>
+		<strong>SeaGrid.cs</strong><br />
 		<pre><code>
     private void AddShip(int row, int col, Direction direction, Ship newShip, Direction? oldDirection = null, int oldRow = -99, int oldCol = -99)
 	{
@@ -74,9 +75,51 @@
 			}
 		}
 	}
+	
+	public void MoveShip(int row, int col, ShipName ship, Direction direction)
+	{
+		Ship newShip = _Ships[ship];
+        //@Issue2 @Lai Hoang Thanh Nguyen 16/09/2015 keep old position when ship location having error
+        int oldRow = newShip.Row;
+        int oldColumn = newShip.Column;
+        Direction oldDirection = newShip.Direction;
+        newShip.Remove();
+		AddShip(row, col, direction, newShip, oldDirection, oldRow, oldColumn);
+	}
 	</code></pre>
 	</li>
-	<li>Issue 3: Changing Ship Direction when clicking Arrow buttons. Don't need to move other place to change the  direction.</li>
+	<li>Issue 3: Changing Ship Direction when clicking Arrow buttons. Don't need to move other place to change the  direction. <br/>
+	<strong>Solution:</strong> 	Add a function to handle changeing ship direction. <br />
+		<strong>Code:</strong><br/>
+		<strong>DevelopmentController.cs</strong><br />
+		<pre><code>
+			
+			private static void DoChangeDirection()
+			{
+				try
+				{
+					HumanPlayer.PlayerGrid.ChangeShipDirection(_selectedShip, _currentDirection);
+				}
+				catch (Exception ex)
+				{
+					Audio.PlaySoundEffect(GameSound("Error"));
+					Message = ex.Message;
+				}
+			}
+		</code></pre> <br />
+		<strong>SeaGrid.cs</strong><br />
+		<pre><code>
+			 public void ChangeShipDirection(ShipName ship, Direction direction)
+			{
+				Ship newShip = _Ships[ship];
+				int oldRow = newShip.Row;
+				int oldColumn = newShip.Column;
+				Direction oldDirection = newShip.Direction;
+				newShip.Remove();
+				AddShip(oldRow, oldColumn, direction, newShip, oldDirection, oldRow, oldColumn);
+			}
+		</code></pre>
+	</li>
 	<li>Issue 4: not correct sound when hit the sound.</li>
 </ul>
 
