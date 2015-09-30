@@ -137,84 +137,51 @@
 		<strong>Code:</strong><br/>
 		<strong>HighScoreController.cs</strong><br />
 		<pre><code>
-    public static void ReadHighScore(int value)
-	{
-		const int ENTRY_TOP = 500;
-
-		if (_Scores.Count == 0)
-			LoadScores();
-
-		//is it a high score
-		if (value > _Scores[_Scores.Count - 1].Value) {
-			Score s = new Score();
-			s.Value = value;
-
-			AddNewState(GameState.ViewingHighScores);
-
-			int x = 0;
-			x = SCORES_LEFT + SwinGame.TextWidth(GameFont("Courier"), "Name: ");
-
-			SwinGame.StartReadingText(Color.White, NAME_WIDTH, GameFont("Courier"), x, ENTRY_TOP);
-
-			//Read the text from the user
-			while (SwinGame.ReadingText()) {
-				SwinGame.ProcessEvents();
-
-				DrawBackground();
-				DrawHighScores();
-				SwinGame.DrawText("Name: ", Color.White, GameFont("Courier"), SCORES_LEFT, ENTRY_TOP);
-				SwinGame.RefreshScreen();
+			public static void ReadHighScore(int value)
+			{
+				const int ENTRY_TOP = 500;
+		
+				if (_Scores.Count == 0)
+					LoadScores();
+		
+				//is it a high score
+				if (value > _Scores[_Scores.Count - 1].Value) {
+					Score s = new Score();
+					s.Value = value;
+		
+					AddNewState(GameState.ViewingHighScores);
+		
+					int x = 0;
+					x = SCORES_LEFT + SwinGame.TextWidth(GameFont("Courier"), "Name: ");
+		
+					SwinGame.StartReadingText(Color.White, NAME_WIDTH, GameFont("Courier"), x, ENTRY_TOP);
+		
+					//Read the text from the user
+					while (SwinGame.ReadingText()) {
+						SwinGame.ProcessEvents();
+		
+						DrawBackground();
+						DrawHighScores();
+						SwinGame.DrawText("Name: ", Color.White, GameFont("Courier"), SCORES_LEFT, ENTRY_TOP);
+						SwinGame.RefreshScreen();
+					}
+		
+					s.Name = SwinGame.TextReadAsASCII();
+		
+					if (s.Name.Length < 3) {
+						s.Name = s.Name + new string(Convert.ToChar(" "), 3 - s.Name.Length);
+					}
+		
+					_Scores.RemoveAt(_Scores.Count - 1);
+					_Scores.Add(s);
+					_Scores.Sort();
+					//@Issue7 @Lai Hoang Thanh Nguyen 30/09/2015 call SaveScore function to save update score to txt files
+					SaveScores();
+					EndCurrentState();
+				}
 			}
-
-			s.Name = SwinGame.TextReadAsASCII();
-
-			if (s.Name.Length < 3) {
-				s.Name = s.Name + new string(Convert.ToChar(" "), 3 - s.Name.Length);
-			}
-
-			_Scores.RemoveAt(_Scores.Count - 1);
-			_Scores.Add(s);
-			_Scores.Sort();
-            //@Issue7 @Lai Hoang Thanh Nguyen 30/09/2015 call SaveScore function to save update score to txt files
-            SaveScores();
-            EndCurrentState();
-		}
-	}
 	</code></pre>
 	</li>
-	<li><strong>Issue 3</strong>: Changing Ship Direction when clicking Arrow buttons. Don't need to move other place to change the  direction. <br/>
-	<strong>Solution:</strong> 	Add a function to handle changeing ship direction. <br />
-		<strong>Code:</strong><br/>
-		<strong>DevelopmentController.cs</strong><br />
-		<pre><code>
-			
-			private static void DoChangeDirection()
-			{
-				try
-				{
-					HumanPlayer.PlayerGrid.ChangeShipDirection(_selectedShip, _currentDirection);
-				}
-				catch (Exception ex)
-				{
-					Audio.PlaySoundEffect(GameSound("Error"));
-					Message = ex.Message;
-				}
-			}
-		</code></pre> <br />
-		<strong>SeaGrid.cs</strong><br />
-		<pre><code>
-			 public void ChangeShipDirection(ShipName ship, Direction direction)
-			{
-				Ship newShip = _Ships[ship];
-				int oldRow = newShip.Row;
-				int oldColumn = newShip.Column;
-				Direction oldDirection = newShip.Direction;
-				newShip.Remove();
-				AddShip(oldRow, oldColumn, direction, newShip, oldDirection, oldRow, oldColumn);
-			}
-		</code></pre>
-	</li>
-	<li>Issue 4: not correct sound when hit the sound.</li>
 </ul>
 <br />
 <h2>List of all the files</h2>
