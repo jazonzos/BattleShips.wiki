@@ -9,10 +9,73 @@
 </table>
 
 <h2>List of functional issues</h2>
-
+<h4>Sprint Backlog 1</h4>
 <ul>
-	<li>Issue 1: the ship locates wrong position with mouse clicked position. </li>
-	<li>Issue 2: Ship will be disappeared when it is moved to location where another ship is locating. </li>
+	<li>
+		Issue 1: the ship locates wrong position with mouse clicked position. <br/><br/>
+	</li>
+	<li>
+		Issue 2: Ship will be disappeared when it is moved to location where another ship is locating. <br /> <br />
+		<strong>Solution:</strong> 	If a ship is moved to a location where other ship is locating, the ship location will be stored to keep the previous location. <br />
+		<strong>Code:</strong><br/>
+		<pre><code>
+    private void AddShip(int row, int col, Direction direction, Ship newShip, Direction? oldDirection = null, int oldRow = -99, int oldCol = -99)
+	{
+		try {
+			int size = newShip.Size;
+			int currentRow = row;
+			int currentCol = col;
+			int dRow = 0;
+			int dCol = 0;
+
+            if (direction == Direction.LeftRight)
+            {
+                dRow = 0;
+                dCol = 1;
+            }
+            else if (direction == Direction.UpDown)
+            {
+                dRow = 1;
+                dCol = 0;
+            }
+
+			//place ship's tiles in array and into ship object
+			int i = 0;
+			for (i = 0; i <= size - 1; i++) {
+				if (currentRow < 0 | currentRow >= Width | currentCol < 0 | currentCol >= Height) {
+					throw new InvalidOperationException("Ship can't fit on the board");
+				}
+
+				_GameTiles[currentRow, currentCol].Ship = newShip;
+
+				currentCol += dCol;
+				currentRow += dRow;
+			}
+            //@Lai Hoang Thanh Nguyen 16/09/2015 
+            //fixed error wrong passing row and col variables
+			newShip.Deployed(direction, row, col);
+		} catch (Exception e) {
+            //@Issue2 @LaiHoang Thanh Nguyen 16/09/2015 re-generate old position instead of deleting a new wrong position. 
+            if (oldRow != -99 && oldDirection != null)
+            {
+                newShip.Remove();
+                AddShip(oldRow, oldCol, oldDirection.Value, newShip); 
+            }
+            else
+            {
+                newShip.Remove();
+            }
+                //if fails remove the ship
+            throw new ApplicationException(e.Message);
+
+		} finally {
+			if (Changed != null) {
+				Changed(this, EventArgs.Empty);
+			}
+		}
+	}
+	</code></pre>
+	</li>
 	<li>Issue 3: Changing Ship Direction when clicking Arrow buttons. Don't need to move other place to change the  direction.</li>
 	<li>Issue 4: not correct sound when hit the sound.</li>
 </ul>
