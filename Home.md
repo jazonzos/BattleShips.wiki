@@ -120,8 +120,8 @@
 			}
 		</code></pre>
 	</li>
-	<li>**Issue 4:** not correct sound when hit the sound.</li>
-<p>**Solution:** There are no Siren.wav file, have to put a new file to sounds folder.</p>
+	<li><strong>Issue 4:</strong> not correct sound when hit the sound.</li>
+<p><strong>Solution:</strong> There are no Siren.wav file, have to put a new file to sounds folder.</p>
 
 </ul>
 <br />
