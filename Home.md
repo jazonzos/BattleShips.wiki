@@ -120,7 +120,7 @@
 			}
 		</code></pre>
 	</li>
-	<li><strong>Issue 4:</strong> not correct sound when hit the sound.</li>
+	<li><strong>Issue 4:</strong> not correct sound when hit the sound. (8 Hours)</li>
 <p><strong>Solution:</strong> There are no Siren.wav file, have to put a new file to sounds folder.
 [[Images/Code.png]]
 [[Images/Folder.png]]
@@ -131,10 +131,10 @@
 <h4>Sprint Backlog 2</h4>
 <ul>
 	<li>
-		<strong>Issue 5:</strong>  Play a new game during playing. Add a new button like reset which allows users can play a new game so they don't have to wait until the game is finished. The score is still keep until they lose. (5 hours). <br/><br/>
+		<strong>Issue 5:</strong>  Play a new game during playing. Add a new button like reset which allows users can play a new game so they don't have to wait until the game is finished. The score is still keep until they lose. (5 Hours). <br/><br/>
 	</li>
 	<li>
-		<strong>Issue 6:</strong>  Issue 6: move the winner and loser into the middle of the game application, at the moment they are in the bottom of the app. (2 hours). <br/><br/>
+		<strong>Issue 6:</strong>  Issue 6: move the winner and loser into the middle of the game application, at the moment they are in the bottom of the app. (5 hours). <br/><br/>
 	</li>
 	<li>
 		<strong>Issue 7:</strong> Issue 7: Enter the name when the game finished | Save to text file. <br />
