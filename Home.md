@@ -121,6 +121,8 @@
 		</code></pre>
 	</li>
 	<li>Issue 4: not correct sound when hit the sound.</li>
+<p>There are no Siren.wav file, have to put a new file to sounds folder. Error.wav is damaged, it need to be changed.</p>
+
 </ul>
 <br />
 <h4>Sprint Backlog 2</h4>
