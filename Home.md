@@ -135,6 +135,8 @@
 	</li>
 	<li>
 		<strong>Issue 6:</strong>  Issue 6: move the winner and loser into the middle of the game application, at the moment they are in the bottom of the app. (5 hours). <br/><br/>
+		<p><strong>Solution:</strong> Change location of the texts  </p>
+
 		<pre><code>
 			public static void DrawEndOfGame()
 	{
