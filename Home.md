@@ -135,20 +135,20 @@
 	</li>
 	<li>
 		<strong>Issue 6:</strong>  Issue 6: move the winner and loser into the middle of the game application, at the moment they are in the bottom of the app. (5 hours). <br/><br/>
-		<p><strong>Solution:</strong> Change location of the texts  </p>
+		<p><strong>Solution:</strong> Change location of the texts.  </p>
 
 		<pre><code>
-			public static void DrawEndOfGame()
+	public static void DrawEndOfGame()
 	{
 		DrawField(ComputerPlayer.PlayerGrid, ComputerPlayer, true);
 		DrawSmallField(HumanPlayer.PlayerGrid, HumanPlayer);
-///Fix Win/Lose Notitication
+	///Fix Win/Lose Notitication
 		if (HumanPlayer.IsDestroyed) {
-			SwinGame.DrawTextLines("YOU LOSE!", Color.White, Color.Transparent, 
+			SwinGame.DrawTextLines("YOU LOSE!", Color.Red, Color.Transparent, 
 									GameFont("ArialLarge"), FontAlignment.AlignCenter, 150, 150,
 				 					(SwinGame.ScreenWidth()/2), (SwinGame.ScreenHeight()/2));
 		} else {
-			SwinGame.DrawTextLines("YOU WIN!", Color.White, Color.Transparent, 
+			SwinGame.DrawTextLines("YOU WIN!", Color.Green, Color.Transparent, 
 									GameFont("ArialLarge"), FontAlignment.AlignCenter, 150, 150, 
 									(SwinGame.ScreenWidth()/2), (SwinGame.ScreenHeight()/2));
 		}
