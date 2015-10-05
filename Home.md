@@ -135,7 +135,26 @@
 	</li>
 	<li>
 		<strong>Issue 6:</strong>  Issue 6: move the winner and loser into the middle of the game application, at the moment they are in the bottom of the app. (5 hours). <br/><br/>
+		<pre><code>
+			public static void DrawEndOfGame()
+	{
+		DrawField(ComputerPlayer.PlayerGrid, ComputerPlayer, true);
+		DrawSmallField(HumanPlayer.PlayerGrid, HumanPlayer);
+///Fix Win/Lose Notitication
+		if (HumanPlayer.IsDestroyed) {
+			SwinGame.DrawTextLines("YOU LOSE!", Color.White, Color.Transparent, 
+									GameFont("ArialLarge"), FontAlignment.AlignCenter, 150, 150,
+				 					(SwinGame.ScreenWidth()/2), (SwinGame.ScreenHeight()/2));
+		} else {
+			SwinGame.DrawTextLines("YOU WIN!", Color.White, Color.Transparent, 
+									GameFont("ArialLarge"), FontAlignment.AlignCenter, 150, 150, 
+									(SwinGame.ScreenWidth()/2), (SwinGame.ScreenHeight()/2));
+		}
+	}
+		</code></pre>
 	</li>
+
+
 	<li>
 		<strong>Issue 7:</strong> Issue 7: Enter the name when the game finished | Save to text file. <br />
 		<strong>Solution:</strong> Call  SaveScores() function. <br />
