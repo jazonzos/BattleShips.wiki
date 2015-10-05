@@ -121,7 +121,10 @@
 		</code></pre>
 	</li>
 	<li><strong>Issue 4:</strong> not correct sound when hit the sound.</li>
-<p><strong>Solution:</strong> There are no Siren.wav file, have to put a new file to sounds folder.</p>
+<p><strong>Solution:</strong> There are no Siren.wav file, have to put a new file to sounds folder.
+[[images/Code.png]]
+[[images/Folder.png]]
+</p>
 
 </ul>
 <br />
