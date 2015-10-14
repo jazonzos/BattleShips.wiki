@@ -337,11 +337,6 @@
 			_playerIndex = currentIndex;
 		}
 		</pre></code>
-		
-    public void setPlayerIndex(int currentIndex)
-    {
-        _playerIndex = currentIndex;
-    }
 	</li>
 </ul>
 
