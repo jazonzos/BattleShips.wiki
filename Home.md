@@ -122,6 +122,7 @@
 	</li>
 	<li><strong>Issue 4:</strong> not correct sound when hit the sound. (8 Hours)</li>
 <p><strong>Solution:</strong> There are no Siren.wav file, have to put a new file to sounds folder.
+GameResources.cs
 <pre><code>
 	private static void LoadSounds()
 	{
