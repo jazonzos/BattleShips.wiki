@@ -219,6 +219,7 @@
 
 <p><strong>Solution:</strong> Edit the file MenuController.cs player can choose right level. Edit file GameController.cs supplement Easy Level. Finally, Creating new file AIEasyPlayer.cs that all shot that are taken are random.</p>
 
+MenuController.cs
 <pre><code>
 //Levels in the Menu
 	private static void PerformSetupMenuAction(int button)
@@ -239,6 +240,8 @@
 	}
 </code></pre>
 
+
+GameController.cs
 <code><pre>
 //Set Easy Level
 		switch (_aiSetting) {
@@ -259,8 +262,7 @@
 
 </code></pre>
 
-[[AIEasyPlayer.png]]
-
+AIEasyPlayer.cs
 <pre><code>
 
 using Microsoft.VisualBasic;
