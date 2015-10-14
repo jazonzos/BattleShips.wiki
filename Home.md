@@ -208,10 +208,144 @@
 			}
 	</code></pre>
 	</li>
-<h4>Sprint Backlog 3</h4>
-
-
 </ul>
+<h4>Sprint Backlog 3</h4>
+<ul>
+	<li>
+		<strong>Issue 5:</strong>  Play a new game during playing. Add a new button like reset which allows users can play a new game so they don't have to wait until the game is finished. The score is still keep until they lose. (5 Hours). <br/><br/>
+	</li>
+	<li>
+		<strong>Issue 8:</strong>  
+		
+	</li>
+
+
+	<li>
+		<strong>New Feature 9:</strong> Reset Playing Game - Allow user play the same map one more time <br />
+		<strong>Solution:</strong> Before staring the game, AI and Player objects will be cloned to keep as a backup. When user clicks to 'text' button, the current AI and Player objects will be assigned by the backup for reseting to origin <br />
+		<strong>Issues 1:</strong> the game can be restarted but the AI doesn't release the playing turn to the player. 
+	    <strong>Issues 2:</strong> the game cannot be finished when AI win. 
+		<strong>Code:</strong><br/>
+		ObjectCopier.cs file is add to support clone object
+		<br />
+		<pre><code>Add [Serializable()] to AIHardPlayer, AIPlayer, BattleShips, Player, SeaGrid, SeaGidAdapter, Ship, Tile files </code></pre>
+		<br />
+		ObjectCopier.cs file is add to support clone object
+		<br />
+		<strong>DiscoveryController.cs</strong>
+		<pre><code>
+		public static void HandleDiscoveryInput()
+		{
+			if (SwinGame.KeyTyped(KeyCode.vk_ESCAPE)) {
+				AddNewState(GameState.ViewingGameMenu);
+			}
+	
+	
+			if (SwinGame.MouseClicked(MouseButton.LeftButton)) 
+			{
+				//@Issue 9 Lai Hoang Thanh Nguyen 05/10/2015
+				//catch clicking action
+				if (IsMouseInRectangle(PLAY_BUTTON_LEFT + TEXT_OFFSET, TOP_BUTTONS_TOP, 40, TEXT_OFFSET_HEIGHT))
+				{
+					//Todo: reset game
+					EndDeployment(isReset: true);
+				
+					DrawDiscovery();
+				}
+				else
+				{
+					DoAttack();
+				}
+			}
+		}
+		</code></pre>
+		<br />
+		<strong>GameController.cs</strong>
+		<pre><code>
+		private static Player _backup_player;
+		private static AIPlayer _backup_aiplayer;
+		public static void EndDeployment(bool isReset = false, bool isFirst = false)
+		{
+			//@issue9
+			if (isReset)
+			{
+	
+				_human = ObjectCopier.Clone(_backup_player);
+				_ai = ObjectCopier.Clone(_backup_aiplayer);
+				_theGame.ResetDeployedPlayer();
+	
+				_theGame.AddDeployedPlayer(_human);
+				_theGame.AddDeployedPlayer(_ai);
+			}
+			else
+			{
+				//deploy the players
+				_theGame.AddDeployedPlayer(_human);
+				_theGame.AddDeployedPlayer(_ai);
+	
+				if (isFirst)
+				{
+					_backup_player = ObjectCopier.Clone(_human);
+					_backup_aiplayer = ObjectCopier.Clone(_ai);
+				}
+			
+			
+			}
+			SwitchState(GameState.Discovering);
+		}
+		</code></pre>
+		<br />
+		<pre><code>
+		private static Player _backup_player;
+		private static AIPlayer _backup_aiplayer;
+		public static void EndDeployment(bool isReset = false, bool isFirst = false)
+		{
+			//@issue9
+			if (isReset)
+			{
+	
+				_human = ObjectCopier.Clone(_backup_player);
+				_ai = ObjectCopier.Clone(_backup_aiplayer);
+				_theGame.ResetDeployedPlayer();
+	
+				_theGame.AddDeployedPlayer(_human);
+				_theGame.AddDeployedPlayer(_ai);
+			}
+			else
+			{
+				//deploy the players
+				_theGame.AddDeployedPlayer(_human);
+				_theGame.AddDeployedPlayer(_ai);
+	
+				if (isFirst)
+				{
+					_backup_player = ObjectCopier.Clone(_human);
+					_backup_aiplayer = ObjectCopier.Clone(_ai);
+				}
+			
+			
+			}
+			SwitchState(GameState.Discovering);
+		}
+		</code></pre>
+		
+		<strong>GameController.cs</strong>
+		<pre><code>
+		
+		public void setPlayerIndex(int currentIndex)
+		{
+			_playerIndex = currentIndex;
+		}
+		</pre></code>
+		
+    public void setPlayerIndex(int currentIndex)
+    {
+        _playerIndex = currentIndex;
+    }
+	</li>
+</ul>
+
+
 <br />
 <h2>List of all the files</h2>
 <p>DeploymentController.cs: controls the players actions during the deployment phase.</p>
