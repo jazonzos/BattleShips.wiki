@@ -238,6 +238,8 @@
 		EndCurrentState();
 	}
 </code></pre>
+
+<code><pre>
 //Set Easy Level
 		switch (_aiSetting) {
 
@@ -254,11 +256,10 @@
 				_ai = new AIHardPlayer(_theGame);
                 break;
 		}
-<pre><code>
 
 </code></pre>
 
-[[AIEasyPlayer]]
+[[AIEasyPlayer.png]]
 
 <pre><code>
 
